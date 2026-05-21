@@ -1,5 +1,5 @@
 import type { CalendarEvent } from '@/types';
-import { formatEventWhen } from '@/lib/planningCenter';
+import { formatEventWhen } from '@/lib/eventFormat';
 import { cn } from '@/lib/utils';
 
 interface EventCardProps {

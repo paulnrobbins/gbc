@@ -7,6 +7,9 @@ import { CustomCursor } from '@/components/ui/CustomCursor';
 import './globals.css';
 
 // ─── Fonts via next/font (zero runtime cost; self-hosted) ─────
+// adjustFontFallback:false silences "Failed to find font override values for font ..."
+// warnings for fonts whose metrics aren't in Next's local registry. The font still loads
+// correctly; we just skip the auto-generated fallback metric injection.
 const display = Newsreader({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
@@ -14,6 +17,7 @@ const display = Newsreader({
   variable: '--font-display',
   display: 'swap',
   preload: true,
+  adjustFontFallback: false,
 });
 
 const body = Inter_Tight({
@@ -22,6 +26,7 @@ const body = Inter_Tight({
   variable: '--font-body',
   display: 'swap',
   preload: true,
+  adjustFontFallback: false,
 });
 
 const scripture = Cormorant_Garamond({
@@ -31,6 +36,7 @@ const scripture = Cormorant_Garamond({
   variable: '--font-scripture',
   display: 'swap',
   preload: false,
+  adjustFontFallback: false,
 });
 
 // ─── Viewport (Next.js 14+ — separate export) ───────────────

@@ -140,28 +140,9 @@ async function parseICalText(
 
 /**
  * Format an event's date for compact display.
- * "Today · 6:30 PM" / "Tomorrow · 9:15 AM" / "Wed Oct 14 · 6:30 PM"
+ *
+ * MOVED to lib/eventFormat.ts so client components can import it without
+ * pulling node-ical into the browser bundle. Re-export it here for backward
+ * compatibility with any server-only code that already imports from this file.
  */
-export function formatEventWhen(event: CalendarEvent): string {
-  const start = new Date(event.start);
-  const now = new Date();
-  const dayMs = 24 * 60 * 60 * 1000;
-
-  // Strip to date-only for "today/tomorrow" comparison
-  const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diffDays = Math.round((startDay.getTime() - today.getTime()) / dayMs);
-
-  const time = start.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-
-  if (diffDays === 0) return `Today · ${time}`;
-  if (diffDays === 1) return `Tomorrow · ${time}`;
-  if (diffDays < 7) {
-    return `${start.toLocaleDateString('en-US', { weekday: 'long' })} · ${time}`;
-  }
-  return `${start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${time}`;
-}
+export { formatEventWhen } from './eventFormat';
