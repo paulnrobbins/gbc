@@ -1,0 +1,86 @@
+/* ============================================================
+   Grace Bible Church — Design Tokens
+   "Editorial Reverence" aesthetic
+   ============================================================
+   
+   Two dominant colors + one accent. Strict discipline.
+   - Bone: warm cream surface (default background)
+   - Ink: deep warm-black (text and structure)
+   - Gilt: stained-glass amber (the ONE accent)
+   
+   Together they read as an old leather Bible with gold leaf.
+   
+   FORMAT NOTE: Colors are stored as space-separated RGB triplets so
+   Tailwind can apply opacity modifiers (e.g. `bg-bone-warm/40`). The
+   Tailwind config wraps them in `rgb(var(--token) / <alpha-value>)`.
+   ============================================================ */
+
+:root {
+  /* ─── Core Color Trio (RGB triplets) ─────────────── */
+  --bone: 244 236 220;            /* #F4ECDC */
+  --ink: 26 20 16;                /* #1A1410 */
+  --gilt: 200 150 74;             /* #C8964A */
+
+  /* ─── Tonal Variants ─────────────────────────────── */
+  --bone-warm: 239 229 210;       /* #EFE5D2 */
+  --bone-shadow: 229 217 192;     /* #E5D9C0 */
+  --ink-soft: 43 37 32;           /* #2B2520 */
+  --ink-mute: 90 79 70;           /* #5A4F46 */
+  --gilt-deep: 167 121 51;        /* #A77933 */
+
+  /* ─── Type Scale Reference ───────────────────────── */
+  --leading-display: 0.92;
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+  --leading-loose: 1.85;
+
+  --tracking-display: -0.045em;
+  --tracking-header: -0.025em;
+  --tracking-body: -0.005em;
+  --tracking-eyebrow: 0.18em;
+  --tracking-micro: 0.04em;
+
+  /* ─── Motion ─────────────────────────────────────── */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-page-turn: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-reverent: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast: 240ms;
+  --dur-medium: 700ms;
+  --dur-slow: 1200ms;
+  --dur-page-turn: 1400ms;
+
+  /* ─── Layout ─────────────────────────────────────── */
+  --nav-height: 4.5rem;
+  --footer-height: auto;
+
+  /* ─── Texture ────────────────────────────────────── */
+  --grain-opacity: 0.045;
+}
+
+/* ─── Dark Section Override ──────────────────────── */
+[data-scheme="dark"] {
+  --bone: 26 20 16;
+  --ink: 244 236 220;
+  --bone-warm: 34 27 22;
+  --bone-shadow: 43 37 32;
+  --ink-soft: 239 229 210;
+  --ink-mute: 181 168 154;
+}
+
+/* ─── Reduced Motion Respect ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-medium: 0ms;
+    --dur-slow: 0ms;
+    --dur-page-turn: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
