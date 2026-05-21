@@ -20,9 +20,7 @@
     "gsap": "^3.12.5",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.5.2",
-    "gray-matter": "^4.0.3",
-    "node-ical": "^0.18.0",
-    "next-mdx-remote": "^5.0.0"
+    "node-ical": "^0.18.0"
   },
   "devDependencies": {
     "@types/node": "^20.16.5",
